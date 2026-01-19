@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Solar System</title>
+    <script src="script/aframe.min.js"></script>
+</head>
+<body>
+    <div class="title">Solar System - Planets Rotating Around the Sun</div>
+    
+    <a-scene>
+        <!-- Stars Background -->
+        <a-sky src="texture/2k_stars.jpg" rotation="0 0 0"></a-sky>
+        
+        <!-- Sun's Light -->
+        <a-light type="point" intensity="2" distance="50" position="0 0 0" color="#FFD700"></a-light>
+        <a-light type="ambient" intensity="0.3" color="#FFFFFF"></a-light>
+        
+        <!-- SUN -->
+        <a-entity id="sun" position="0 0 0">
+            <a-sphere radius="1.5" src="texture/2k_sun.jpg"></a-sphere>
+            <a-text value="SUN" position="0 2.2 0" color="#FFD700" align="center" width="5"></a-text>
+        </a-entity>
+        
+        <!-- MERCURY -->
+        <a-entity rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+            <a-ring radius="2" radius-tubular="0.02" color="#FFFFFF" opacity="0.5" rotation="-90 0 0" position="0 0.01 0"></a-ring>
+            <a-entity position="2 0 0">
+                <a-sphere radius="0.1" src="texture/2k_mercury.jpg"></a-sphere>
+                <a-text value="MERCURY" position="0 0.3 0" color="white" align="center" width="3"></a-text>
+            </a-entity>
+        </a-entity>
+        
+        <!-- VENUS -->
+        <a-entity rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+            <a-ring radius="3" radius-tubular="0.02" color="#FFFFFF" opacity="0.5" rotation="-90 0 0" position="0 0.01 0"></a-ring>
+            <a-entity position="3 0 0">
+                <a-sphere radius="0.15" src="texture/2k_venus_surface.jpg"></a-sphere>
+                <a-text value="VENUS" position="0 0.4 0" color="white" align="center" width="3"></a-text>
+            </a-entity>
+        </a-entity>
+        
+        <!-- EARTH + MOON -->
+        <a-entity rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear">
+            <a-ring radius="4" radius-tubular="0.02" color="#FFFFFF" opacity="0.5" rotation="-90 0 0" position="0 0.01 0"></a-ring>
+            <a-entity position="4 0 0">
+                <a-sphere radius="0.16" src="texture/2k_earth_daymap.jpg"></a-sphere>
+                <a-text value="EARTH" position="0 0.45 0" color="white" align="center" width="3"></a-text>
+                
+                <!-- MOON -->
+                <a-entity rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 5000; easing: linear" position="0 0 0">
+                    <a-entity position="0.3 0 0">
+                        <a-sphere radius="0.04" src="texture/2k_moon.jpg"></a-sphere>
+                        <a-text value="MOON" position="0 0.15 0" color="white" align="center" width="2" scale="0.6 0.6 0.6"></a-text>
+                    </a-entity>
+                </a-entity>
+            </a-entity>
+        </a-entity>
+        
+        <!-- MARS -->
+        <a-entity rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 40000; easing: linear">
+            <a-ring radius="5" radius-tubular="0.02" color="#FFFFFF" opacity="0.5" rotation="-90 0 0" position="0 0.01 0"></a-ring>
+            <a-entity position="5 0 0">
+                <a-sphere radius="0.12" src="texture/2k_mars.jpg"></a-sphere>
+                <a-text value="MARS" position="0 0.35 0" color="white" align="center" width="3"></a-text>
+            </a-entity>
+        </a-entity>
+        
+        <!-- JUPITER -->
+        <a-entity rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 50000; easing: linear">
+            <a-ring radius="6.5" radius-tubular="0.02" color="#FFFFFF" opacity="0.5" rotation="-90 0 0" position="0 0.01 0"></a-ring>
+            <a-entity position="6.5 0 0">
+                <a-sphere radius="0.45" src="texture/2k_jupiter.jpg"></a-sphere>
+                <a-text value="JUPITER" position="0 0.8 0" color="white" align="center" width="3"></a-text>
+            </a-entity>
+        </a-entity>
+        
+        <!-- SATURN -->
+        <a-entity rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 60000; easing: linear">
+            <a-ring radius="8" radius-tubular="0.02" color="#FFFFFF" opacity="0.5" rotation="-90 0 0" position="0 0.01 0"></a-ring>
+            <a-entity position="8 0 0">
+                <a-sphere radius="0.4" src="texture/2k_saturn.jpg"></a-sphere>
+                <a-ring radius="0.6" radius-tubular="0.01" src="texture/2k_saturn_rings.jpg" rotation="-60 0 0"></a-ring>
+                <a-text value="SATURN" position="0 0.9 0" color="white" align="center" width="3"></a-text>
+            </a-entity>
+        </a-entity>
+        
+        <!-- URANUS -->
+        <a-entity rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 70000; easing: linear">
+            <a-ring radius="9.5" radius-tubular="0.02" color="#FFFFFF" opacity="0.5" rotation="-90 0 0" position="0 0.01 0"></a-ring>
+            <a-entity position="9.5 0 0">
+                <a-sphere radius="0.25" src="texture/2k_uranus.jpg"></a-sphere>
+                <a-text value="URANUS" position="0 0.6 0" color="white" align="center" width="3"></a-text>
+            </a-entity>
+        </a-entity>
+        
+        <!-- NEPTUNE -->
+        <a-entity rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 80000; easing: linear">
+            <a-ring radius="11" radius-tubular="0.02" color="#FFFFFF" opacity="0.5" rotation="-90 0 0" position="0 0.01 0"></a-ring>
+            <a-entity position="11 0 0">
+                <a-sphere radius="0.35" src="texture/2k_neptune.jpg"></a-sphere>
+                <a-text value="NEPTUNE" position="0 0.7 0" color="white" align="center" width="3"></a-text>
+            </a-entity>
+        </a-entity>
+        
+        <!-- PLUTO -->
+        <a-entity rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 90000; easing: linear">
+            <a-ring radius="12.5" radius-tubular="0.02" color="#FFFFFF" opacity="0.5" rotation="-90 0 0" position="0 0.01 0"></a-ring>
+            <a-entity position="12.5 0 0">
+                <a-sphere radius="0.08" color="#AAAAAA"></a-sphere>
+                <a-text value="PLUTO" position="0 0.25 0" color="white" align="center" width="3"></a-text>
+            </a-entity>
+        </a-entity>
+        
+    </a-scene>
+</body>
+</html>
